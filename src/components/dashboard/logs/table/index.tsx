@@ -382,7 +382,7 @@ function LogsTableContent({ itemsPerPage = 8 }: LogsTableProps) {
               .map((form) => (
                 <div
                   key={form.id}
-                  className={` border ${form.submissionCount > 0 ? "border-amber-100 dark:border-amber-500/20" : "border-zinc-200 dark:border-amber-500/50"} rounded-xl  hover:shadow-md transition-all duration-200 overflow-hidden cursor-pointer`}
+                  className={` border ${(form.submissionCount || 0) > 0 ? "border-amber-100 dark:border-amber-500/20" : "border-zinc-200 dark:border-amber-500/50"} rounded-xl  hover:shadow-md transition-all duration-200 overflow-hidden cursor-pointer`}
                   onClick={() => handleFormClick(form.id)}
                 >
                   <div className="p-4 sm:p-6">
@@ -398,15 +398,15 @@ function LogsTableContent({ itemsPerPage = 8 }: LogsTableProps) {
                       <div className="flex items-center gap-1">
                         <FileSpreadsheet className="h-4 w-4 text-gray-400" />
                         <span className="text-xs text-zinc-500 dark:text-zinc-500">
-                          {form.submissionCount.toLocaleString()} submission
-                          {form.submissionCount !== 1 ? "s" : ""}
+                          {(form.submissionCount || 0).toLocaleString()} submission
+                          {(form.submissionCount || 0) !== 1 ? "s" : ""}
                         </span>
                       </div>
                       <Button
                         variant="default"
                         size="sm"
                         className={`h-7 px-2 text-xs ${
-                          form.submissionCount > 0
+                          (form.submissionCount || 0) > 0
                            ? "bg-amber-500 hover:bg-amber-400 text-black dark:text-white dark:bg-background-900/20 dark:hover:bg-amber-500"
                             : "hover:bg-amber-400 text-black dark:text-white dark:hover:bg-amber-500 "
                         } rounded-lg`}
@@ -426,7 +426,7 @@ function LogsTableContent({ itemsPerPage = 8 }: LogsTableProps) {
               .map((form) => (
                 <div
                   key={form.id}
-                  className={`bg-white dark:bg-background border ${form.submissionCount > 0 ? "border-amber-100 dark:border-amber-500/30" : "border-zinc-200 dark:border-zinc-800/50"} rounded-lg  hover:shadow-md transition-all duration-200 cursor-pointer`}
+                  className={`bg-white dark:bg-background border ${(form.submissionCount || 0) > 0 ? "border-amber-100 dark:border-amber-500/30" : "border-zinc-200 dark:border-zinc-800/50"} rounded-lg  hover:shadow-md transition-all duration-200 cursor-pointer`}
                   onClick={() => handleFormClick(form.id)}
                 >
                   <div className="p-4 sm:p-5 flex items-center justify-between">
@@ -442,8 +442,8 @@ function LogsTableContent({ itemsPerPage = 8 }: LogsTableProps) {
                           <div className="flex items-center">
                             <Users className="h-3 w-3 sm:h-4 sm:w-4 mr-1.5" />
                             <span>
-                              {form.submissionCount.toLocaleString()} submission
-                              {form.submissionCount !== 1 ? "s" : ""}
+                              {(form.submissionCount || 0).toLocaleString()} submission
+                              {(form.submissionCount || 0) !== 1 ? "s" : ""}
                             </span>
                           </div>
                         </div>
@@ -453,7 +453,7 @@ function LogsTableContent({ itemsPerPage = 8 }: LogsTableProps) {
                         variant="default"
                         size="sm"
                         className={`h-7 px-2 text-xs ${
-                          form.submissionCount > 0
+                          (form.submissionCount || 0) > 0
                             ? "bg-amber-500 hover:bg-amber-400 text-black dark:text-white dark:bg-background-900/20 dark:hover:bg-amber-500"
                             : "hover:bg-amber-400 text-black dark:text-white dark:hover:bg-amber-500 "
                         } rounded-lg`}

@@ -37,7 +37,7 @@ export const BreadcrumbNav = React.memo(function BreadcrumbNav() {
       <BreadcrumbList>
         {segments.map((segment, index) => (
           <React.Fragment key={segment.href}>
-            {index > 0 && <BreadcrumbSeparator />}
+            {index > 0 && <BreadcrumbSeparator>/</BreadcrumbSeparator>}
             <BreadcrumbItem>
               {index === segments.length - 1 ? (
                 <BreadcrumbPage title={segment.fullTitle}>{segment.title}</BreadcrumbPage>

@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronRight } from "lucide-react"
+// Removed ChevronRight import as we're using "/" separator
 import { Skeleton } from "@/components/ui/skeleton"
 import { usePathname } from "next/navigation"
 
@@ -16,7 +16,7 @@ export function BreadcrumbSkeleton() {
     
     return (
       <div key={index} className="flex items-center">
-        {index > 0 && <ChevronRight className="mx-1.5 h-3 w-3 text-zinc-500" />}
+        {index > 0 && <span className="mx-1.5 text-zinc-500">/</span>}
         <Skeleton className={`h-4 ${width} **:rounded-lg`} />
       </div>
     )
@@ -27,4 +27,4 @@ export function BreadcrumbSkeleton() {
       {segments}
     </div>
   )
-} 
+}

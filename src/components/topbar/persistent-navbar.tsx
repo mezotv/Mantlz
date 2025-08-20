@@ -37,7 +37,7 @@ const UserDropdown = memo(function UserDropdown() {
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
-            className="flex items-center gap-2 p-1 rounded-lg bg-background dark:bg-background hover:backdrop-blur-sm cursor-pointer transition-all duration-200"
+            className="flex items-center gap-2 p-1 rounded-md hover:bg-accent/50 cursor-pointer transition-colors duration-150"
           >
             <Avatar className="h-7 w-7 xs:h-8 xs:w-8 ring-2 ring-border">
               <AvatarImage src={user?.imageUrl} alt={user?.fullName || ""} />
@@ -51,27 +51,25 @@ const UserDropdown = memo(function UserDropdown() {
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          className="w-[220px] p-2  backdrop-blur-sm border border-border rounded-xl"
+          className="w-[200px] p-1 backdrop-blur-md border border-border/80 rounded-lg shadow-lg"
         >
-          <DropdownMenuItem className="hover:bg-accent hover:text-accent-foreground cursor-pointer rounded-lg transition-all duration-200 my-0.5" onClick={() => openUserProfile()}>
+          <DropdownMenuItem className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5" onClick={() => openUserProfile()}>
             <User className="h-4 w-4 mr-2" />
             Profile
           </DropdownMenuItem>
           <DropdownMenuItem 
-            className="hover:bg-accent hover:text-accent-foreground cursor-pointer rounded-lg transition-all duration-200 my-0.5" 
+            className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5" 
             asChild
           >
             <SettingsDialog>
-              <div className="flex items-center w-full text-sm px-2 py-1.5 cursor-pointer hover:bg-accent hover:text-accent-foreground rounded-lg transition-all duration-200">
+              <div className="flex items-center w-full text-sm px-2 py-1.5 cursor-pointer hover:bg-accent/50 rounded-md transition-colors duration-150">
                 <Settings className="h-4 w-4 mr-2" />
-
-                <span className="ml-2">Settings</span> 
-
+                <span>Settings</span> 
               </div>
             </SettingsDialog>
           </DropdownMenuItem>
-          <Separator className="my-1.5 bg-border" />
-          <DropdownMenuItem className="hover:bg-destructive/90 bg-destructive text-destructive-foreground p-2 cursor-pointer rounded-lg transition-all duration-200 my-0.5" onClick={() => signOut()}>
+          <Separator className="my-1 bg-border/60" />
+          <DropdownMenuItem className="hover:bg-destructive/20 text-destructive cursor-pointer rounded-md transition-colors duration-150 my-0.5" onClick={() => signOut()}>
             <LogOut className="h-4 w-4 mr-2" />
             Sign out
           </DropdownMenuItem>
@@ -268,12 +266,12 @@ const ActionButtonsSection = memo(function ActionButtonsSection() {
       <QuestionModal 
         trigger={
           <Button
-          variant="ghost"
-          size="icon"
-          className="h-9 w-9 rounded-lg hover:bg-accent hover:text-accent-foreground  cursor-pointer transition-all duration-200"
-          aria-label="Help"
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 rounded-md hover:bg-accent/50 cursor-pointer transition-colors duration-150"
+            aria-label="Help"
           >
-            <HelpCircle className="h-4.5 w-4.5" />
+            <HelpCircle className="h-4 w-4" />
           </Button>
         } 
       />
@@ -282,10 +280,10 @@ const ActionButtonsSection = memo(function ActionButtonsSection() {
         <Button
           variant="ghost"
           size="icon"
-          className="h-9 w-9 rounded-lg hover:bg-accent hover:text-accent-foreground  cursor-pointer transition-all duration-200"
+          className="h-8 w-8 rounded-md hover:bg-accent/50 cursor-pointer transition-colors duration-150"
           aria-label="Settings"
         >
-          <Settings className="h-4.5 w-4.5" />
+          <Settings className="h-4 w-4" />
         </Button>
       </SettingsDialog>
         <UpgradeButton />
@@ -312,25 +310,24 @@ export const PersistentNavbar = memo(function PersistentNavbar() {
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 right-0 z-50  flex h-16 items-center justify-between backdrop-blur-sm border-b px-3 sm:px-4 md:px-4 lg:px-8 text-foreground transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 flex h-16 items-center justify-between backdrop-blur-md border-b px-4 md:px-6 lg:px-8 text-foreground transition-all duration-200",
         scrolled
-          ? "bg-background border-border/50 "
-          : "bg-background border-border/50"
+          ? "bg-background/95 border-border/80 shadow-sm"
+          : "bg-background/95 border-border/50"
       )}
     >
       <div className="flex items-center gap-2 md:gap-6">
         <MobileNavMenu />
 
-        <Link href="/dashboard" className="hidden md:flex items-center gap-1 xs:gap-2 font-semibold group cursor-pointer">
-        <Image 
-          src="/logo.png" 
-          alt="Mantlz Logo" 
-          width={24} 
-          height={24} 
-          className="mb-0" 
-        />
-
-          <span className="text-sm sm:text-base group-hover:text-muted-foreground transition-colors duration-200">Mantlz</span>
+        <Link href="/dashboard" className="hidden md:flex items-center gap-2 font-medium group cursor-pointer">
+          <Image 
+            src="/logo.png" 
+            alt="Mantlz Logo" 
+            width={20} 
+            height={20} 
+            className="mb-0" 
+          />
+          <span className="text-base font-semibold tracking-tight group-hover:opacity-80 transition-opacity duration-200">Mantlz</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-2 lg:gap-6">
@@ -338,41 +335,41 @@ export const PersistentNavbar = memo(function PersistentNavbar() {
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
-                className="flex items-center gap-1.5 px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground  cursor-pointer rounded-lg transition-all duration-200"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium hover:bg-accent/50 cursor-pointer rounded-md transition-all duration-150"
               >
                 <span>Menu</span>
-                <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform duration-200" />
+                <ChevronDown className="h-3.5 w-3.5 text-muted-foreground transition-transform duration-150" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="start"
-              className="w-[220px] p-2  backdrop-blur-sm border border-border rounded-lg"
+              className="w-[200px] p-1 backdrop-blur-md border border-border/80 rounded-lg shadow-lg"
             >
-              <DropdownMenuItem asChild className="hover:bg-accent hover:text-accent-foreground cursor-pointer rounded-lg transition-all duration-200 my-0.5">
-                <Link href="/dashboard" className="flex items-center gap-2.5 py-1.5 cursor-pointer">
+              <DropdownMenuItem asChild className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5">
+                <Link href="/dashboard" className="flex items-center gap-2.5 px-2 py-1.5 text-sm cursor-pointer">
                   <Home className="h-4 w-4" />
                   <span>Dashboard</span>
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className="hover:bg-accent hover:text-accent-foreground cursor-pointer rounded-lg transition-all duration-200 my-0.5">
-                <Link href="/dashboard/campaigns" className="flex items-center gap-2.5 py-1.5 cursor-pointer">
+              <DropdownMenuItem asChild className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5">
+                <Link href="/dashboard/campaigns" className="flex items-center gap-2.5 px-2 py-1.5 text-sm cursor-pointer">
                   <Mail className="h-4 w-4" />
                   <span>Campaigns</span>
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className="hover:bg-accent hover:text-accent-foreground cursor-pointer rounded-lg transition-all duration-200 my-0.5">
-                <Link href="/dashboard/logs" className="flex items-center gap-2.5 py-1.5 cursor-pointer">
+              <DropdownMenuItem asChild className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5">
+                <Link href="/dashboard/logs" className="flex items-center gap-2.5 px-2 py-1.5 text-sm cursor-pointer">
                   <Activity className="h-4 w-4" />
                   <span>Logs</span>
                 </Link>
               </DropdownMenuItem>
     
-              <DropdownMenuItem asChild className="rounded-lg my-1">
+              <DropdownMenuItem asChild className="rounded-md my-1">
                 <Link 
                   href="/dashboard/form"
-                            className="h-9 px-2 text-md  bg-amber-500 text-black/70  hover:text-black dark:text-white dark:border-backgroundborder text-sm shadow-zinc-950/30 ring-2 ring-inset ring-white hover:ring-amber-600 transition-[filter] duration-200 hover:brightness-125 active:brightness-95 cursor-pointer"
+                  className="flex items-center gap-2.5 px-2 py-1.5 text-sm bg-amber-500 text-black hover:bg-amber-600 dark:text-white rounded-md transition-colors duration-150 cursor-pointer"
                 >
-                  <Plus className="h-4 w-4 text-black/70 dark:text-white" />
+                  <Plus className="h-4 w-4" />
                   <span>Create Form</span>
                 </Link>
               </DropdownMenuItem>
@@ -381,7 +378,7 @@ export const PersistentNavbar = memo(function PersistentNavbar() {
 
           <Separator
             orientation="vertical"
-            className={cn("mx-1 lg:mx-2", "bg-border data-[orientation=vertical]:h-5 opacity-70")}
+            className={cn("mx-2 lg:mx-3", "bg-border/60 data-[orientation=vertical]:h-4 opacity-50")}
           />
 
           <div className="ml-0 lg:ml-1">
