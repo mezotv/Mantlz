@@ -165,13 +165,7 @@ Mantlz consists of two main components:
    NEXT_PUBLIC_UPLOADCARE_PUBLIC_KEY="your_uploadcare_public_key"
    ```
 
-   **Analytics (PostHog) - Optional:**
-   ```env
-   NEXT_PUBLIC_POSTHOG_KEY="phc_your_posthog_key"
-   NEXT_PUBLIC_POSTHOG_HOST="https://app.posthog.com"
-   ```
-
-   **Application URLs:**
+   **Application URLs:
    ```env
    NEXT_PUBLIC_APP_URL="http://localhost:3000"
    NEXT_PUBLIC_APP_DOMAIN="localhost:3000"
