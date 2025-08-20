@@ -4,28 +4,28 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import { lazy } from "react";
 // Lazy load components
 const LandingPage = lazy(() => import("../app/(landing)/page"));
-const Dashboard = lazy(() => import("../app/dashboard/page"));
-const Pricing = lazy(() => import("../app/pricing/page"));
+const Dashboard = lazy(() => import("../app/(dashboard)/dashboard/page"));
+const Pricing = lazy(() => import("../app/(public)/pricing/page"));
 const Auth = lazy(() => import("../app/(auth)/sign-in/[[...rest]]/page"));
 const SignUp = lazy(() => import("../app/(auth)/sign-up/[[...rest]]/page"));
 const NotFound = lazy(() => import("../app/not-found"));
 
 // Dashboard sub-pages
-const DashboardBilling = lazy(() => import("../app/dashboard/billing/page"));
+const DashboardBilling = lazy(() => import("../app/(dashboard)/dashboard/billing/page"));
 const DashboardCampaigns = lazy(
-  () => import("../app/dashboard/campaigns/page")
+  () => import("../app/(dashboard)/dashboard/campaigns/page")
 );
 const DashboardCampaignDetail = lazy(
-  () => import("../app/dashboard/campaigns/[id]/page")
+  () => import("../app/(dashboard)/dashboard/campaigns/[id]/page")
 );
-const DashboardForm = lazy(() => import("../app/dashboard/form/page"));
+const DashboardForm = lazy(() => import("../app/(dashboard)/dashboard/form/page"));
 const DashboardFormDetail = lazy(
-  () => import("../app/dashboard/form/[id]/page")
+  () => import("../app/(dashboard)/dashboard/form/[id]/page")
 );
 const DashboardFormCustomize = lazy(
-  () => import("../app/dashboard/form/customize/page")
+  () => import("../app/(dashboard)/dashboard/form/customize/page")
 );
-const DashboardLogs = lazy(() => import("../app/dashboard/logs/page"));
+const DashboardLogs = lazy(() => import("../app/(dashboard)/dashboard/logs/page"));
 
 function App() {
   return (

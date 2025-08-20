@@ -33,22 +33,44 @@ export async function getPosts(): Promise<MarblePostsResponse> {
 
 export async function getSinglePost(slug: string): Promise<MarblePostResponse> {
   try {
-    const raw = await fetch(`${url}/${key}/posts/${slug}`, {
+    const requestUrl = `${url}/${key}/posts/${slug}`;
+    console.log('🔍 Fetching single post:', { slug, requestUrl });
+    
+    const raw = await fetch(requestUrl, {
       cache: 'no-store' // Always fetch fresh data
     });
     
+    console.log('📡 API Response:', { status: raw.status, statusText: raw.statusText });
+    
     if (raw.status === 404) {
+      console.log('❌ Post not found (404)');
       throw new Error('POST_NOT_FOUND');
     }
     
     if (!raw.ok) {
+      console.log('❌ API Error:', raw.status, raw.statusText);
+      const errorText = await raw.text();
+      console.log('❌ Error response body:', errorText);
       throw new Error(`Failed to fetch post: ${raw.status} ${raw.statusText}`);
     }
     
     const data: MarblePostResponse = await raw.json();
+    console.log('✅ Post data received:', { 
+      hasPost: !!data.post, 
+      postTitle: data.post?.title,
+      postSlug: data.post?.slug,
+      fullResponse: JSON.stringify(data, null, 2)
+    });
+    
+    // Additional check: if API returns 200 but post is null/undefined
+    if (!data.post) {
+      console.log('⚠️ API returned 200 but post data is null/undefined');
+      throw new Error('POST_NOT_FOUND');
+    }
+    
     return data;
   } catch (error) {
-    console.error(`Error fetching post with slug ${slug}:`, error);
+    console.error(`❌ Error fetching post with slug ${slug}:`, error);
     throw error;
   }
 }

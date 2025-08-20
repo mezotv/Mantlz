@@ -63,6 +63,9 @@ export async function generateStaticParams() {
 export const revalidate = 3600;
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
+  console.log('🔍 BlogPostPage called with params:', params);
+  console.log('🔍 Slug received:', params.slug);
+  
   try {
     const { post } = await getSinglePost(params.slug);
     

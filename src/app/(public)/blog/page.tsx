@@ -40,14 +40,14 @@ export default async function BlogPage() {
                  {posts.map((post: MarblePost) => (
                    <article
                      key={post.id}
-                     className="bg-card border border-border rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden group"
+                     className="bg-card border border-border rounded-xl transition-all duration-300 overflow-hidden group"
                    >
                      {post.coverImage && (
                        <div className="aspect-video w-full overflow-hidden">
                          <img
                            src={post.coverImage}
                            alt={post.title}
-                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                           className="w-full h-full object-cover"
                          />
                        </div>
                      )}
