@@ -89,7 +89,12 @@ export const metadata: Metadata = {
     site: '@trymantlz',
   },
   icons: [
-    { rel: 'icon', url: '/favicon.ico' },
+    { rel: 'icon', url: '/favicon.ico', sizes: 'any' },
+    { rel: 'icon', url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+    { rel: 'icon', url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+    { rel: 'icon', url: '/favicon-144x144.png', sizes: '144x144', type: 'image/png' },
+    { rel: 'apple-touch-icon', url: '/apple-touch-icon.png', sizes: '180x180' },
+    { rel: 'shortcut icon', url: '/favicon.ico' },
   ],
 }
 
@@ -108,6 +113,12 @@ export default function RootLayout({
         <head>
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link rel="icon" href="/favicon.ico" sizes="any" />
+          <link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
+          <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
+          <link rel="icon" href="/favicon-144x144.png" sizes="144x144" type="image/png" />
+          <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+          <link rel="shortcut icon" href="/favicon.ico" />
           <Script src="https://ucarecdn.com/libs/widget/3.x/uploadcare.full.min.js" strategy="afterInteractive" />
         </head>
         <body className={`${fontVariable} text-foreground antialiased tracking-wide min-h-screen`}>
