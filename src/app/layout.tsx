@@ -120,6 +120,13 @@ export default function RootLayout({
           <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
           <link rel="shortcut icon" href="/favicon.ico" />
           <Script src="https://ucarecdn.com/libs/widget/3.x/uploadcare.full.min.js" strategy="afterInteractive" />
+          <Script 
+            src="https://cdn.databuddy.cc/databuddy.js" 
+            data-client-id="LKdpRi_ha_ec3ky2RfGFI" 
+            data-enable-batching="true" 
+            crossOrigin="anonymous" 
+            strategy="afterInteractive"
+          />
         </head>
         <body className={`${fontVariable} text-foreground antialiased tracking-wide min-h-screen`}>
           <main className="min-h-screen w-full  text-foreground transition-colors duration-300">
