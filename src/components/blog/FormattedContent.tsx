@@ -44,8 +44,8 @@ export function FormattedContent({ content }: FormattedContentProps) {
             .trim();
           
           return `
-            <div class="my-12 mx-auto max-w-4xl rounded-2xl overflow-hidden bg-stone-950/50 p-6 m-6">
-              <pre class="bg-amber-900 text-white p-8 overflow-x-auto text-base leading-relaxed font-mono"><code class="language-${language} whitespace-pre-wrap">${cleanCode}</code></pre>
+            <div class="my-6 sm:my-8 lg:my-12 mx-auto max-w-4xl rounded-lg sm:rounded-2xl overflow-hidden bg-stone-950/50 p-3 sm:p-4 lg:p-6 m-2 sm:m-4 lg:m-6">
+              <pre class="bg-amber-900 text-white p-3 sm:p-4 lg:p-8 overflow-x-auto text-sm sm:text-base leading-relaxed font-mono"><code class="language-${language} whitespace-pre-wrap">${cleanCode}</code></pre>
             </div>
           `;
         }
@@ -54,30 +54,30 @@ export function FormattedContent({ content }: FormattedContentProps) {
       // Enhance inline code
       processed = processed.replace(
         /<code(?![^>]*class="language-)([^>]*)>([^<]+)<\/code>/g,
-        '<code class="bg-amber-100 dark:bg-amber-800 text-amber-800 dark:text-amber-200 px-2 py-1 rounded-md font-mono text-sm font-medium border border-amber-200 dark:border-amber-700">$2</code>'
+        '<code class="bg-amber-100 dark:bg-amber-800 text-amber-800 dark:text-amber-200 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded text-xs sm:text-sm font-mono font-medium border border-amber-200 dark:border-amber-700">$2</code>'
       );
       
       // Format href code patterns like href={/blog/${post.slug}}
       processed = processed.replace(
         /href=\{\/blog\/\$\{post\.slug\}\}/g,
-        '<code class="bg-amber-100 dark:bg-amber-800 text-amber-800 dark:text-amber-200 px-2 py-1 rounded-md font-mono text-sm font-medium border border-amber-200 dark:border-amber-700">href={/blog/${post.slug}}</code>'
+        '<code class="bg-amber-100 dark:bg-amber-800 text-amber-800 dark:text-amber-200 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded text-xs sm:text-sm font-mono font-medium border border-amber-200 dark:border-amber-700">href={/blog/${post.slug}}</code>'
       );
       
       // Enhance blockquotes
       processed = processed.replace(
         /<blockquote([^>]*)>([\s\S]*?)<\/blockquote>/g,
-        '<blockquote class="border-l-4 border-amber-500 dark:border-amber-400 pl-6 italic text-gray-700 dark:text-gray-300 bg-amber-50 dark:bg-amber-950/20 py-4 my-8 rounded-r-xl shadow-sm">$2</blockquote>'
+        '<blockquote class="border-l-2 sm:border-l-4 border-amber-500 dark:border-amber-400 pl-3 sm:pl-6 italic text-gray-700 dark:text-gray-300 bg-amber-50 dark:bg-amber-950/20 py-3 sm:py-4 my-4 sm:my-6 lg:my-8 rounded-r-lg sm:rounded-r-xl shadow-sm text-sm sm:text-base">$2</blockquote>'
       );
       
       // Enhance lists
       processed = processed.replace(
         /<ul([^>]*)>/g,
-        '<ul class="list-disc pl-8 mb-8 space-y-3 text-gray-800 dark:text-gray-200">'
+        '<ul class="list-disc pl-4 sm:pl-6 lg:pl-8 mb-4 sm:mb-6 lg:mb-8 space-y-2 sm:space-y-3 text-gray-800 dark:text-gray-200 text-sm sm:text-base">'
       );
       
       processed = processed.replace(
         /<ol([^>]*)>/g,
-        '<ol class="list-decimal pl-8 mb-8 space-y-3 text-gray-800 dark:text-gray-200">'
+        '<ol class="list-decimal pl-4 sm:pl-6 lg:pl-8 mb-4 sm:mb-6 lg:mb-8 space-y-2 sm:space-y-3 text-gray-800 dark:text-gray-200 text-sm sm:text-base">'
       );
       
       processed = processed.replace(
@@ -88,28 +88,28 @@ export function FormattedContent({ content }: FormattedContentProps) {
       // Enhance headings
       processed = processed.replace(
         /<h1([^>]*)>([\s\S]*?)<\/h1>/g,
-        '<h1 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8 mt-12 tracking-tight leading-tight">$2</h1>'
+        '<h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4 sm:mb-6 lg:mb-8 mt-6 sm:mt-8 lg:mt-12 tracking-tight leading-tight">$2</h1>'
       );
       
       processed = processed.replace(
         /<h2([^>]*)>([\s\S]*?)<\/h2>/g,
-        '<h2 class="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6 mt-12 tracking-tight leading-tight">$2</h2>'
+        '<h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-3 sm:mb-4 lg:mb-6 mt-6 sm:mt-8 lg:mt-12 tracking-tight leading-tight">$2</h2>'
       );
       
       processed = processed.replace(
         /<h3([^>]*)>([\s\S]*?)<\/h3>/g,
-        '<h3 class="text-xl lg:text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4 mt-10 tracking-tight leading-tight">$2</h3>'
+        '<h3 class="text-lg sm:text-xl lg:text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-3 sm:mb-4 mt-4 sm:mt-6 lg:mt-10 tracking-tight leading-tight">$2</h3>'
       );
       
       processed = processed.replace(
         /<h4([^>]*)>([\s\S]*?)<\/h4>/g,
-        '<h4 class="text-lg lg:text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3 mt-8 tracking-tight leading-tight">$2</h4>'
+        '<h4 class="text-base sm:text-lg lg:text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2 sm:mb-3 mt-4 sm:mt-6 lg:mt-8 tracking-tight leading-tight">$2</h4>'
       );
       
       // Enhance paragraphs
       processed = processed.replace(
         /<p([^>]*)>/g,
-        '<p class="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed text-base">'
+        '<p class="text-gray-700 dark:text-gray-300 mb-3 sm:mb-4 lg:mb-6 leading-relaxed text-sm sm:text-base">'
       );
       
       // Enhance links
@@ -133,23 +133,29 @@ export function FormattedContent({ content }: FormattedContentProps) {
       // Enhance images
       processed = processed.replace(
         /<img([^>]*)>/g,
-        '<img class="rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg my-10 max-w-full h-auto mx-auto" $1>'
+        '<img class="rounded-lg sm:rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg my-4 sm:my-6 lg:my-10 max-w-full h-auto mx-auto" $1>'
       );
       
       // Enhance tables
       processed = processed.replace(
         /<table([^>]*)>/g,
-        '<table class="border-collapse border border-gray-200 dark:border-gray-700 w-full my-8 rounded-lg overflow-hidden shadow-sm">'
+        '<div class="overflow-x-auto my-4 sm:my-6 lg:my-8"><table class="border-collapse border border-gray-200 dark:border-gray-700 w-full min-w-full rounded-lg overflow-hidden shadow-sm text-sm sm:text-base">'
       );
       
       processed = processed.replace(
         /<th([^>]*)>/g,
-        '<th class="border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-4 text-left font-semibold text-gray-900 dark:text-gray-100">'
+        '<th class="border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-2 sm:p-3 lg:p-4 text-left font-semibold text-gray-900 dark:text-gray-100 text-xs sm:text-sm lg:text-base">'
       );
       
       processed = processed.replace(
         /<td([^>]*)>/g,
-        '<td class="border border-gray-200 dark:border-gray-700 p-4 text-gray-700 dark:text-gray-300">'
+        '<td class="border border-gray-200 dark:border-gray-700 p-2 sm:p-3 lg:p-4 text-gray-700 dark:text-gray-300 text-xs sm:text-sm lg:text-base">'
+      );
+      
+      // Close table wrapper div
+      processed = processed.replace(
+        /<\/table>/g,
+        '</table></div>'
       );
       
       return processed;
@@ -160,7 +166,7 @@ export function FormattedContent({ content }: FormattedContentProps) {
 
   return (
     <div 
-      className="formatted-content max-w-none leading-relaxed text-base space-y-6"
+      className="formatted-content max-w-none leading-relaxed text-sm sm:text-base space-y-3 sm:space-y-4 lg:space-y-6 px-2 sm:px-0"
       dangerouslySetInnerHTML={{ __html: processedContent }}
     />
   );

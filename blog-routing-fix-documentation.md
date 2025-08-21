@@ -174,27 +174,8 @@ React Router → Client Components → API Routes → MarbleCMS API
 - Router configuration updated for seamless navigation
 - Blog pages refactored for better performance
 
-## Key Lessons for Developers
 
-### 1. Embrace Hybrid Architectures
-Don't force incompatible systems to work together. Instead, create bridges that let each system excel at what it does best.
 
-### 2. Security Through Separation
-Keep sensitive operations on the server and create clean interfaces for client-side access. Your users' data will thank you.
 
-### 3. Component Universality
-Design components that can adapt to different contexts. It's more work upfront but saves countless hours later.
 
-### 4. Performance Matters
-Choose the right tool for each job. Server-side rendering for SEO, client-side routing for smooth navigation.
-
-## The Bottom Line
-
-What started as a frustrating routing conflict became an opportunity to build something better. By respecting the strengths of each technology and creating thoughtful bridges between them, we ended up with a blog system that's more robust, secure, and performant than what we originally planned.
-
-**The takeaway?** Sometimes the best solution isn't choosing between technologies—it's finding creative ways to make them work together harmoniously.
-
----
-
-*This case study demonstrates how thoughtful architecture decisions can transform complex technical challenges into elegant, maintainable solutions. The hybrid approach we developed not only solved our immediate problems but created a foundation for future feature development.*
 
