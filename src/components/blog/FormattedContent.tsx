@@ -88,28 +88,28 @@ export function FormattedContent({ content }: FormattedContentProps) {
       // Enhance headings
       processed = processed.replace(
         /<h1([^>]*)>([\s\S]*?)<\/h1>/g,
-        '<h1 class="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-8 mt-12 tracking-tight leading-tight">$2</h1>'
+        '<h1 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8 mt-12 tracking-tight leading-tight">$2</h1>'
       );
       
       processed = processed.replace(
         /<h2([^>]*)>([\s\S]*?)<\/h2>/g,
-        '<h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6 mt-12 tracking-tight leading-tight">$2</h2>'
+        '<h2 class="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6 mt-12 tracking-tight leading-tight">$2</h2>'
       );
       
       processed = processed.replace(
         /<h3([^>]*)>([\s\S]*?)<\/h3>/g,
-        '<h3 class="text-2xl lg:text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-4 mt-10 tracking-tight leading-tight">$2</h3>'
+        '<h3 class="text-xl lg:text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4 mt-10 tracking-tight leading-tight">$2</h3>'
       );
       
       processed = processed.replace(
         /<h4([^>]*)>([\s\S]*?)<\/h4>/g,
-        '<h4 class="text-xl lg:text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-3 mt-8 tracking-tight leading-tight">$2</h4>'
+        '<h4 class="text-lg lg:text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3 mt-8 tracking-tight leading-tight">$2</h4>'
       );
       
       // Enhance paragraphs
       processed = processed.replace(
         /<p([^>]*)>/g,
-        '<p class="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed text-lg">'
+        '<p class="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed text-base">'
       );
       
       // Enhance links
@@ -160,7 +160,7 @@ export function FormattedContent({ content }: FormattedContentProps) {
 
   return (
     <div 
-      className="formatted-content max-w-none leading-relaxed text-lg space-y-6"
+      className="formatted-content max-w-none leading-relaxed text-base space-y-6"
       dangerouslySetInnerHTML={{ __html: processedContent }}
     />
   );
