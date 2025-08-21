@@ -62,6 +62,106 @@ export default async function PostPage({ params }) {
 - App Router optimized utilities
 - ISR integration helpers
 
+## FormattedContent Component Logic Flow
+
+### Processing Pipeline Overview
+
+```
+Raw HTML Content (from MarbleCMS)
+        ↓
+┌─────────────────────────────────────┐
+│     1. Content Sanitization        │
+│   • Decode HTML entities            │
+│   • Fix malformed links             │
+│   • Clean escaped characters        │
+└─────────────────────────────────────┘
+        ↓
+┌─────────────────────────────────────┐
+│     2. Code Block Extraction        │
+│   • Find <pre><code> blocks         │
+│   • Extract programming language    │
+│   • Store code separately           │
+│   • Replace with placeholders       │
+└─────────────────────────────────────┘
+        ↓
+┌─────────────────────────────────────┐
+│     3. Style Enhancement            │
+│   • Add Tailwind classes to:       │
+│     - Headings (h1-h4)              │
+│     - Paragraphs & links            │
+│     - Lists & blockquotes           │
+│     - Tables & images               │
+│     - Inline code elements          │
+└─────────────────────────────────────┘
+        ↓
+┌─────────────────────────────────────┐
+│     4. Theme-Aware Rendering        │
+│   • Detect light/dark mode          │
+│   • Apply appropriate syntax theme  │
+│   • Render code with highlighting   │
+│   • Assemble final content          │
+└─────────────────────────────────────┘
+        ↓
+    Formatted Blog Content
+```
+
+### Key Processing Logic
+
+**Content Sanitization Engine:**
+- Converts HTML entities (like `&lt;` → `<`) back to readable format
+- Fixes broken link formatting from CMS export
+- Removes unwanted escape characters and backslashes
+- Ensures clean, parseable HTML structure
+
+**Smart Code Block Handler:**
+- Identifies code blocks by scanning for `<pre><code>` patterns
+- Extracts language information from CSS classes (e.g., `language-javascript`)
+- Stores code content separately to prevent HTML interference
+- Creates unique placeholder divs for later replacement
+- Maintains code integrity through multiple processing steps
+
+**Responsive Style Injector:**
+- Systematically processes each HTML element type
+- Applies mobile-first responsive classes (sm:, lg: breakpoints)
+- Maintains consistent amber color scheme across all elements
+- Ensures proper spacing and typography hierarchy
+- Handles both light and dark theme variations
+
+**Intelligent Rendering System:**
+- Splits processed content at code block placeholder locations
+- Matches placeholders with stored code blocks using unique IDs
+- Renders code using react-syntax-highlighter with language detection
+- Applies theme-appropriate syntax highlighting (oneDark/oneLight)
+- Reassembles content maintaining original structure and flow
+
+### Performance Optimizations
+
+**Processing Efficiency:**
+- Single-pass HTML parsing and transformation
+- Code blocks processed once and cached
+- Minimal re-renders through React useEffect dependency management
+- Lazy loading of syntax highlighter themes
+
+**Memory Management:**
+- Extracted code blocks stored in lightweight array structure
+- Processed content cached until source content changes
+- Efficient string replacement using regex patterns
+- Minimal DOM manipulation during rendering
+
+### Theme Integration Logic
+
+**Dynamic Theme Detection:**
+- Integrates with next-themes for system preference detection
+- Automatically switches syntax highlighting themes
+- Maintains consistent styling across light/dark modes
+- Preserves user theme preferences across page navigation
+
+**Styling Architecture:**
+- Uses Tailwind CSS utility classes for consistent design
+- Implements responsive breakpoints for mobile optimization
+- Applies semantic color schemes (amber for accents, gray for text)
+- Ensures accessibility compliance with proper contrast ratios
+
 ### 2. Enhanced Developer Experience
 
 **What's Missing from Current Docs:**
@@ -110,9 +210,10 @@ export default async function PostPage({ params }) {
 ```
 
 **Compatibility:**
-- Next.js 12+ (App Router support for 13+)
-- React 16.8+
-- TypeScript 4.5+
+
+- Next.js 14+
+- React 19+
+- TypeScript 5+
 
 ---
 
