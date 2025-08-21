@@ -26,11 +26,11 @@ export async function getPosts() {
 
 **Core Components:**
 ```typescript
-import { FormattedContent, getBlogPosts } from '@marblecms/nextjs';
+import { FormattedContent, getPosts, getSinglePost } from '@marblecms/nextjs';
 
 // Server Component
 export default async function BlogPage() {
-  const { posts } = await getBlogPosts();
+  const { posts } = await getPosts();
   return (
     <div>
       {posts.map(post => (
@@ -44,7 +44,7 @@ export default async function BlogPage() {
 
 // Post Page
 export default async function PostPage({ params }) {
-  const { post } = await getBlogPost(params.slug);
+  const { post } = await getSinglePost(params.slug);
   return (
     <div>
       <h1>{post.title}</h1>
@@ -204,7 +204,7 @@ Raw HTML Content (from MarbleCMS)
 ```
 @marblecms/nextjs/
 ├── components/     # FormattedContent, etc.
-├── utils/          # getBlogPosts, getBlogPost
+├── utils/          # getPosts, getSinglePost (enhanced versions)
 ├── types/          # TypeScript definitions
 └── hooks/          # React hooks for client components
 ```
