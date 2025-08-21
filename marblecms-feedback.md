@@ -1,6 +1,15 @@
-# MarbleCMS Next.js Integration Feedback
+# A Tiny Upgrade With Outsized Impact: Add FormattedContent to MarbleCMS
 
-## Current Pain Points
+> A drop-in content renderer that turns raw HTML into beautiful, theme-aware blog posts—using the SDK you already have.
+
+---
+
+## TL;DR
+- Add a pre-styled FormattedContent component to the official SDK.
+- No breaking changes; works with existing getPosts and getSinglePost.
+- Minimal dependencies; immediate developer value; faster adoption.
+
+## The Problem
 
 ### 1. No Content Formatting Component
 **Problem**: Developers must build custom 240+ line components to properly format blog content with:
@@ -20,7 +29,7 @@ export async function getPosts() {
 }
 ```
 
-## Proposed Solutions
+## The Proposal
 
 ### 1. Official `@marblecms/nextjs` Package
 
@@ -162,7 +171,7 @@ Raw HTML Content (from MarbleCMS)
 - Applies semantic color schemes (amber for accents, gray for text)
 - Ensures accessibility compliance with proper contrast ratios
 
-### 2. Enhanced Developer Experience
+## Why this improves developer experience
 
 **What's Missing from Current Docs:**
 - Interactive examples
@@ -171,6 +180,8 @@ Raw HTML Content (from MarbleCMS)
 - Error handling patterns
 
 ## Implementation Priority
+
+**Easy Implementation with Existing Code**: The `FormattedContent` component can be implemented as a simple addition to MarbleCMS's existing SDK without requiring major updates. It leverages the current `getPosts` and `getSinglePost` functions that developers are already using.
 
 1. **FormattedContent Component** (High Impact)
    - Eliminates 200+ lines of custom code per project
@@ -198,6 +209,31 @@ Raw HTML Content (from MarbleCMS)
 - Reduced support tickets
 - Competitive advantage over other headless CMS
 
+## Implementation Strategy for MarbleCMS
+
+### Leveraging Existing Infrastructure
+The `FormattedContent` component can be seamlessly integrated into MarbleCMS's current architecture:
+- **No Breaking Changes**: Works with existing `getPosts` and `getSinglePost` functions
+- **Minimal Dependencies**: Only adds `react-syntax-highlighter` and `next-themes`
+- **Drop-in Replacement**: Can enhance existing content rendering without code changes
+
+### Key Implementation Considerations
+
+#### 1. Easy Integration with Current Workflow
+```typescript
+// Current MarbleCMS usage (no changes needed)
+const { posts } = await getPosts();
+const { post } = await getSinglePost(slug);
+
+// Enhanced with FormattedContent (simple addition)
+<FormattedContent content={post.content} />
+```
+
+#### 2. Bundle Size Optimization
+- Tree-shakeable imports for syntax highlighter languages
+- Lazy loading of heavy components
+- Optional features as separate imports
+
 ## Technical Specs
 
 **Package Structure:**
@@ -214,6 +250,12 @@ Raw HTML Content (from MarbleCMS)
 - Next.js 14+
 - React 19+
 - TypeScript 5+
+
+## Call to action
+- Ship FormattedContent as part of @marblecms/nextjs v1.
+- Document usage with getPosts and getSinglePost.
+- Provide a theme-aware code sample and quick-start snippet.
+- Keep bundle size lean by tree-shaking languages and lazy-loading highlighters.
 
 ---
 
