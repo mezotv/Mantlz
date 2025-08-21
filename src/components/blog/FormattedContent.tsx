@@ -1,0 +1,167 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
+interface FormattedContentProps {
+  content: string;
+}
+
+// Component to format blog content with enhanced styling
+export function FormattedContent({ content }: FormattedContentProps) {
+  const [processedContent, setProcessedContent] = useState<string>('');
+
+  useEffect(() => {
+    // Enhanced content processing with better code block handling
+    const processContent = (htmlContent: string) => {
+      let processed = htmlContent;
+      
+      // First, decode HTML entities globally
+      processed = processed
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&amp;/g, '&')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&nbsp;/g, ' ');
+      
+      // Fix malformed links and clean up escaped characters
+      processed = processed.replace(/href="\s*`\s*([^`]+)\s*`\s*"/g, 'href="$1"');
+      processed = processed.replace(/href="\s*([^"\s]+)\\\s*"/g, 'href="$1"');
+      
+      // Enhance code blocks with better styling
+      processed = processed.replace(
+        /<pre><code([^>]*)>([\s\S]*?)<\/code><\/pre>/g,
+        (match, attributes, codeContent) => {
+          // Extract language from class attribute if present
+          const languageMatch = attributes.match(/class="[^"]*language-([^\s"]+)/);
+          const language = languageMatch ? languageMatch[1] : 'text';
+          
+          // Clean up the code content further
+          const cleanCode = codeContent
+            .replace(/\\n/g, '\n')
+            .replace(/\\t/g, '\t')
+            .replace(/\\\\/g, '/')
+            .trim();
+          
+          return `
+            <div class="my-12 mx-auto max-w-4xl rounded-2xl overflow-hidden bg-stone-950/50 p-6 m-6">
+              <pre class="bg-amber-900 text-white p-8 overflow-x-auto text-base leading-relaxed font-mono"><code class="language-${language} whitespace-pre-wrap">${cleanCode}</code></pre>
+            </div>
+          `;
+        }
+      );
+      
+      // Enhance inline code
+      processed = processed.replace(
+        /<code(?![^>]*class="language-)([^>]*)>([^<]+)<\/code>/g,
+        '<code class="bg-amber-100 dark:bg-amber-800 text-amber-800 dark:text-amber-200 px-2 py-1 rounded-md font-mono text-sm font-medium border border-amber-200 dark:border-amber-700">$2</code>'
+      );
+      
+      // Format href code patterns like href={/blog/${post.slug}}
+      processed = processed.replace(
+        /href=\{\/blog\/\$\{post\.slug\}\}/g,
+        '<code class="bg-amber-100 dark:bg-amber-800 text-amber-800 dark:text-amber-200 px-2 py-1 rounded-md font-mono text-sm font-medium border border-amber-200 dark:border-amber-700">href={/blog/${post.slug}}</code>'
+      );
+      
+      // Enhance blockquotes
+      processed = processed.replace(
+        /<blockquote([^>]*)>([\s\S]*?)<\/blockquote>/g,
+        '<blockquote class="border-l-4 border-amber-500 dark:border-amber-400 pl-6 italic text-gray-700 dark:text-gray-300 bg-amber-50 dark:bg-amber-950/20 py-4 my-8 rounded-r-xl shadow-sm">$2</blockquote>'
+      );
+      
+      // Enhance lists
+      processed = processed.replace(
+        /<ul([^>]*)>/g,
+        '<ul class="list-disc pl-8 mb-8 space-y-3 text-gray-800 dark:text-gray-200">'
+      );
+      
+      processed = processed.replace(
+        /<ol([^>]*)>/g,
+        '<ol class="list-decimal pl-8 mb-8 space-y-3 text-gray-800 dark:text-gray-200">'
+      );
+      
+      processed = processed.replace(
+        /<li([^>]*)>/g,
+        '<li class="leading-relaxed marker:text-amber-500 dark:marker:text-amber-400">'
+      );
+      
+      // Enhance headings
+      processed = processed.replace(
+        /<h1([^>]*)>([\s\S]*?)<\/h1>/g,
+        '<h1 class="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-8 mt-12 tracking-tight leading-tight">$2</h1>'
+      );
+      
+      processed = processed.replace(
+        /<h2([^>]*)>([\s\S]*?)<\/h2>/g,
+        '<h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6 mt-12 tracking-tight leading-tight">$2</h2>'
+      );
+      
+      processed = processed.replace(
+        /<h3([^>]*)>([\s\S]*?)<\/h3>/g,
+        '<h3 class="text-2xl lg:text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-4 mt-10 tracking-tight leading-tight">$2</h3>'
+      );
+      
+      processed = processed.replace(
+        /<h4([^>]*)>([\s\S]*?)<\/h4>/g,
+        '<h4 class="text-xl lg:text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-3 mt-8 tracking-tight leading-tight">$2</h4>'
+      );
+      
+      // Enhance paragraphs
+      processed = processed.replace(
+        /<p([^>]*)>/g,
+        '<p class="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed text-lg">'
+      );
+      
+      // Enhance links
+      processed = processed.replace(
+        /<a([^>]*href[^>]*)>/g,
+        '<a class="text-amber-600 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 underline decoration-2 underline-offset-2 font-medium transition-colors" $1>'
+      );
+      
+      // Enhance strong/bold text
+      processed = processed.replace(
+        /<strong([^>]*)>/g,
+        '<strong class="text-gray-900 dark:text-gray-100 font-bold">'
+      );
+      
+      // Enhance emphasis/italic text
+      processed = processed.replace(
+        /<em([^>]*)>/g,
+        '<em class="text-gray-800 dark:text-gray-200 italic">'
+      );
+      
+      // Enhance images
+      processed = processed.replace(
+        /<img([^>]*)>/g,
+        '<img class="rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg my-10 max-w-full h-auto mx-auto" $1>'
+      );
+      
+      // Enhance tables
+      processed = processed.replace(
+        /<table([^>]*)>/g,
+        '<table class="border-collapse border border-gray-200 dark:border-gray-700 w-full my-8 rounded-lg overflow-hidden shadow-sm">'
+      );
+      
+      processed = processed.replace(
+        /<th([^>]*)>/g,
+        '<th class="border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-4 text-left font-semibold text-gray-900 dark:text-gray-100">'
+      );
+      
+      processed = processed.replace(
+        /<td([^>]*)>/g,
+        '<td class="border border-gray-200 dark:border-gray-700 p-4 text-gray-700 dark:text-gray-300">'
+      );
+      
+      return processed;
+    };
+
+    setProcessedContent(processContent(content));
+  }, [content]);
+
+  return (
+    <div 
+      className="formatted-content max-w-none leading-relaxed text-lg space-y-6"
+      dangerouslySetInnerHTML={{ __html: processedContent }}
+    />
+  );
+}

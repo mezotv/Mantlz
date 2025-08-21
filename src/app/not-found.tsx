@@ -7,8 +7,8 @@ import { AlertCircle } from 'lucide-react'
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-white dark:bg-zinc-950">
-      <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-zinc-950">
+    <div className="min-h-screen bg-white dark:bg-background">
+      <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-background">
         <Container>
           <Navbar />
         </Container>

@@ -2,11 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSinglePost } from '@/lib/marble-cms';
 
 export async function GET(
-  request: NextRequest,
-  { params }: { params: { slug: string } }
+  _request: NextRequest,
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
-    const { slug } = params;
+    const { slug } = await params;
     const post = await getSinglePost(slug);
     return NextResponse.json(post);
   } catch (error) {

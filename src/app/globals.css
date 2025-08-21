@@ -4,7 +4,6 @@
 
 @plugin "tailwindcss-animate";
 
-@source "../node_modules/@my-company/ui-lib";
 
 @custom-variant dark (&:is(.dark *));
 
