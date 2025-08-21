@@ -1,34 +1,55 @@
-"use client"
+"use client";
 
-import { memo, useState, useEffect } from "react"
-import Link from "next/link"
-import { ChevronDown, HelpCircle, Settings, Activity, Plus, Menu, User, LogOut, Home, Mail } from "lucide-react"
-import { useUser, useClerk } from "@clerk/nextjs"
+import { memo, useState, useEffect } from "react";
+import Link from "next/link";
+import {
+  ChevronDown,
+  HelpCircle,
+  Settings,
+  Activity,
+  Plus,
+  Menu,
+  User,
+  LogOut,
+  Home,
+  Mail,
+} from "lucide-react";
+import { useUser, useClerk } from "@clerk/nextjs";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from "@/components/ui/sheet"
-import Image from "next/image"
-import { SettingsDialog } from "@/components/settings/settings-dialog"
-import { NavUserSkeleton } from "@/components/skeletons/navUser-skeleton"
-import { BreadcrumbNav } from "@/components/dashboard/breadcum-nav"
-import { BreadcrumbSkeleton } from "@/components/skeletons/breadcrumb-skeleton"
-import { Separator } from "@/components/ui/separator"
-import { cn } from "@/lib/utils"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetClose,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import Image from "next/image";
+import { SettingsDialog } from "@/components/settings/settings-dialog";
+import { NavUserSkeleton } from "@/components/skeletons/navUser-skeleton";
+import { BreadcrumbNav } from "@/components/dashboard/breadcum-nav";
+import { BreadcrumbSkeleton } from "@/components/skeletons/breadcrumb-skeleton";
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
-import { QuestionModal } from "@/components/modals/QuestionModal"
-import { UpgradeButton } from "@/components/global/upgrade-button"
+import { QuestionModal } from "@/components/modals/QuestionModal";
+import { UpgradeButton } from "@/components/global/upgrade-button";
 
 // User dropdown with loading state
 const UserDropdown = memo(function UserDropdown() {
-  const { user, isLoaded: isUserLoaded } = useUser()
-  const { signOut, openUserProfile } = useClerk()
-
+  const { user, isLoaded: isUserLoaded } = useUser();
+  const { signOut, openUserProfile } = useClerk();
 
   // Show loading state when user data is not yet loaded
   if (!isUserLoaded) {
-    return <NavUserSkeleton />
+    return <NavUserSkeleton />;
   }
 
   return (
@@ -45,7 +66,9 @@ const UserDropdown = memo(function UserDropdown() {
                 {user?.firstName?.[0] || user?.lastName?.[0] || "U"}
               </AvatarFallback>
             </Avatar>
-            <span className="hidden sm:inline text-sm font-medium">{user?.fullName || "User"}</span>
+            <span className="hidden sm:inline text-sm font-medium">
+              {user?.fullName || "User"}
+            </span>
             <ChevronDown className="hidden sm:inline h-3.5 w-3.5 text-muted-foreground" />
           </Button>
         </DropdownMenuTrigger>
@@ -53,62 +76,72 @@ const UserDropdown = memo(function UserDropdown() {
           align="end"
           className="w-[200px] p-1 backdrop-blur-md border border-border/80 rounded-lg shadow-lg"
         >
-          <DropdownMenuItem className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5" onClick={() => openUserProfile()}>
+          <DropdownMenuItem
+            className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5"
+            onClick={() => openUserProfile()}
+          >
             <User className="h-4 w-4 mr-2" />
             Profile
           </DropdownMenuItem>
-          <DropdownMenuItem 
-            className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5" 
+          <DropdownMenuItem
+            className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5"
             asChild
           >
             <SettingsDialog>
               <div className="flex items-center w-full text-sm px-2 py-1.5 cursor-pointer hover:bg-accent/50 rounded-md transition-colors duration-150">
                 <Settings className="h-4 w-4 mr-2" />
-                <span>Settings</span> 
+                <span>Settings</span>
               </div>
             </SettingsDialog>
           </DropdownMenuItem>
           <Separator className="my-1 bg-border/60" />
-          <DropdownMenuItem className="hover:bg-destructive/20 text-destructive cursor-pointer rounded-md transition-colors duration-150 my-0.5" onClick={() => signOut()}>
+          <DropdownMenuItem
+            className="hover:bg-destructive/20 text-destructive cursor-pointer rounded-md transition-colors duration-150 my-0.5"
+            onClick={() => signOut()}
+          >
             <LogOut className="h-4 w-4 mr-2" />
             Sign out
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </>
-  )
-})
+  );
+});
 
 // Breadcrumb section with loading state
 const BreadcrumbSection = memo(function BreadcrumbSection() {
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(true);
 
   // Set a short timeout to simulate loading and avoid flashing
   useEffect(() => {
     const timer = setTimeout(() => {
-      setIsLoading(false)
-    }, 500)
+      setIsLoading(false);
+    }, 500);
 
-    return () => clearTimeout(timer)
-  }, [])
+    return () => clearTimeout(timer);
+  }, []);
 
   if (isLoading) {
-    return <BreadcrumbSkeleton />
+    return <BreadcrumbSkeleton />;
   }
 
-  return <BreadcrumbNav />
-})
+  return <BreadcrumbNav />;
+});
 
 // Mobile navigation menu
 const MobileNavMenu = memo(function MobileNavMenu() {
-  const { user } = useUser()
-  const { signOut, openUserProfile } = useClerk()
+  const { user } = useUser();
+  const { signOut, openUserProfile } = useClerk();
 
   return (
     <>
       <Sheet>
         <SheetTrigger asChild>
-          <Button variant="ghost" size="icon" className="md:hidden cursor-pointer">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden cursor-pointer"
+          >
             <Menu className="h-5 w-5" />
             <span className="sr-only">Open menu</span>
           </Button>
@@ -120,13 +153,16 @@ const MobileNavMenu = memo(function MobileNavMenu() {
           <SheetTitle className="sr-only">Mantlz Navigation</SheetTitle>
           <div className="flex flex-col h-full">
             <div className="flex items-center justify-between p-4 border-b border-border">
-              <Link href="/dashboard" className="flex items-center gap-1 xs:gap-2 font-semibold cursor-pointer">
-                <Image 
-                  src="/logo.png" 
-                  alt="Mantlz Logo" 
-                  width={24} 
-                  height={24} 
-                  className="mb-0" 
+              <Link
+                href="/dashboard"
+                className="flex items-center gap-1 xs:gap-2 font-semibold cursor-pointer"
+              >
+                <Image
+                  src="/logo.png"
+                  alt="Mantlz Logo"
+                  width={24}
+                  height={24}
+                  className="mb-0"
                 />
                 <span className="text-sm sm:text-base">Mantlz</span>
               </Link>
@@ -166,15 +202,15 @@ const MobileNavMenu = memo(function MobileNavMenu() {
                         <span>Logs</span>
                       </Link>
                     </SheetClose>
-                  
 
                     <SheetClose asChild>
                       <Link
                         href="/dashboard/form"
                         className="w-full cursor-pointer"
                       >
-                        <Button variant="outline" 
-                            className="h-8 px-2 text-md  bg-amber-500 text-black dark:text-white dark:border-background border text-sm shadow-md shadow-zinc-950/30 ring ring-inset ring-white/20 transition-[filter] duration-200 hover:brightness-125 active:brightness-95"
+                        <Button
+                          variant="outline"
+                          className="h-8 px-2 text-md  bg-amber-500 text-black dark:text-white dark:border-background border text-sm shadow-md shadow-zinc-950/30 ring ring-inset ring-white/20 transition-[filter] duration-200 hover:brightness-125 active:brightness-95"
                         >
                           <Plus className="h-4 w-4" />
                           <span>Create Form</span>
@@ -192,13 +228,18 @@ const MobileNavMenu = memo(function MobileNavMenu() {
                     {user && (
                       <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-muted/50">
                         <Avatar className="h-8 w-8 ring-2 ring-border">
-                          <AvatarImage src={user?.imageUrl} alt={user?.fullName || ""} />
+                          <AvatarImage
+                            src={user?.imageUrl}
+                            alt={user?.fullName || ""}
+                          />
                           <AvatarFallback className="bg-primary text-primary-foreground">
                             {user?.firstName?.[0] || user?.lastName?.[0] || "U"}
                           </AvatarFallback>
                         </Avatar>
                         <div className="flex flex-col">
-                          <span className="text-sm font-medium">{user?.fullName || "User"}</span>
+                          <span className="text-sm font-medium">
+                            {user?.fullName || "User"}
+                          </span>
                           <span className="text-xs text-muted-foreground">
                             {user?.primaryEmailAddress?.emailAddress}
                           </span>
@@ -240,9 +281,9 @@ const MobileNavMenu = memo(function MobileNavMenu() {
             <div className="p-4 border-t border-border">
               <QuestionModal
                 trigger={
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
+                  <Button
+                    variant="outline"
+                    size="sm"
                     className="w-full gap-2 rounded-lg border-border cursor-pointer"
                   >
                     <HelpCircle className="h-4 w-4" />
@@ -255,15 +296,14 @@ const MobileNavMenu = memo(function MobileNavMenu() {
         </SheetContent>
       </Sheet>
     </>
-  )
-})
+  );
+});
 
 // Memoized action buttons section with QuestionModal
 const ActionButtonsSection = memo(function ActionButtonsSection() {
   return (
     <>
-      
-      <QuestionModal 
+      <QuestionModal
         trigger={
           <Button
             variant="ghost"
@@ -273,7 +313,7 @@ const ActionButtonsSection = memo(function ActionButtonsSection() {
           >
             <HelpCircle className="h-4 w-4" />
           </Button>
-        } 
+        }
       />
 
       <SettingsDialog>
@@ -286,26 +326,26 @@ const ActionButtonsSection = memo(function ActionButtonsSection() {
           <Settings className="h-4 w-4" />
         </Button>
       </SettingsDialog>
-        <UpgradeButton />
+      <UpgradeButton />
     </>
-  )
-})
+  );
+});
 
 export const PersistentNavbar = memo(function PersistentNavbar() {
-  const [scrolled, setScrolled] = useState(false)
+  const [scrolled, setScrolled] = useState(false);
 
   // Effect to track scroll position
   useEffect(() => {
     const handleScroll = () => {
-      const isScrolled = window.scrollY > 10
+      const isScrolled = window.scrollY > 10;
       if (isScrolled !== scrolled) {
-        setScrolled(isScrolled)
+        setScrolled(isScrolled);
       }
-    }
+    };
 
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [scrolled])
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [scrolled]);
 
   return (
     <nav
@@ -319,15 +359,20 @@ export const PersistentNavbar = memo(function PersistentNavbar() {
       <div className="flex items-center gap-2 md:gap-6">
         <MobileNavMenu />
 
-        <Link href="/dashboard" className="hidden md:flex items-center gap-2 font-medium group cursor-pointer">
-          <Image 
-            src="/logo.png" 
-            alt="Mantlz Logo" 
-            width={20} 
-            height={20} 
-            className="mb-0" 
+        <Link
+          href="/dashboard"
+          className="hidden md:flex items-center gap-2 font-medium group cursor-pointer"
+        >
+          <Image
+            src="/logo.png"
+            alt="Mantlz Logo"
+            width={20}
+            height={20}
+            className="mb-0"
           />
-          <span className="text-base font-semibold tracking-tight group-hover:opacity-80 transition-opacity duration-200">Mantlz</span>
+          <span className="text-base font-semibold tracking-tight group-hover:opacity-80 transition-opacity duration-200">
+            Mantlz
+          </span>
         </Link>
 
         <div className="hidden md:flex items-center gap-2 lg:gap-6">
@@ -345,27 +390,45 @@ export const PersistentNavbar = memo(function PersistentNavbar() {
               align="start"
               className="w-[200px] p-1 backdrop-blur-md border border-border/80 rounded-lg shadow-lg"
             >
-              <DropdownMenuItem asChild className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5">
-                <Link href="/dashboard" className="flex items-center gap-2.5 px-2 py-1.5 text-sm cursor-pointer">
+              <DropdownMenuItem
+                asChild
+                className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5"
+              >
+                <Link
+                  href="/dashboard"
+                  className="flex items-center gap-2.5 px-2 py-1.5 text-sm cursor-pointer"
+                >
                   <Home className="h-4 w-4" />
                   <span>Dashboard</span>
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5">
-                <Link href="/dashboard/campaigns" className="flex items-center gap-2.5 px-2 py-1.5 text-sm cursor-pointer">
+              <DropdownMenuItem
+                asChild
+                className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5"
+              >
+                <Link
+                  href="/dashboard/campaigns"
+                  className="flex items-center gap-2.5 px-2 py-1.5 text-sm cursor-pointer"
+                >
                   <Mail className="h-4 w-4" />
                   <span>Campaigns</span>
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5">
-                <Link href="/dashboard/logs" className="flex items-center gap-2.5 px-2 py-1.5 text-sm cursor-pointer">
+              <DropdownMenuItem
+                asChild
+                className="hover:bg-accent/50 cursor-pointer rounded-md transition-colors duration-150 my-0.5"
+              >
+                <Link
+                  href="/dashboard/logs"
+                  className="flex items-center gap-2.5 px-2 py-1.5 text-sm cursor-pointer"
+                >
                   <Activity className="h-4 w-4" />
                   <span>Logs</span>
                 </Link>
               </DropdownMenuItem>
-    
+
               <DropdownMenuItem asChild className="rounded-md my-1">
-                <Link 
+                <Link
                   href="/dashboard/form"
                   className="flex items-center gap-2.5 px-2 py-1.5 text-sm bg-amber-500 text-black hover:bg-amber-600 dark:text-white rounded-md transition-colors duration-150 cursor-pointer"
                 >
@@ -378,7 +441,10 @@ export const PersistentNavbar = memo(function PersistentNavbar() {
 
           <Separator
             orientation="vertical"
-            className={cn("mx-2 lg:mx-3", " data-[orientation=vertical]:h-4 opacity-80")}
+            className={cn(
+              "mx-2 lg:mx-3",
+              " data-[orientation=vertical]:h-4 opacity-80"
+            )}
           />
 
           <div className="ml-0 lg:ml-1">
@@ -395,6 +461,5 @@ export const PersistentNavbar = memo(function PersistentNavbar() {
         <UserDropdown />
       </div>
     </nav>
-  )
-})
-
+  );
+});
