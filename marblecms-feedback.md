@@ -1,6 +1,6 @@
 # A Tiny Upgrade With Outsized Impact: Add FormattedContent to MarbleCMS
 
-> A drop-in content renderer that turns raw HTML into beautiful, theme-aware blog posts—using the SDK you already have.
+> A drop-in content renderer that turns raw HTML into beautiful, theme-aware blog posts using the SDK you already have.
 
 ---
 
@@ -71,105 +71,19 @@ export default async function PostPage({ params }) {
 - App Router optimized utilities
 - ISR integration helpers
 
-## FormattedContent Component Logic Flow
+## How FormattedContent Works
 
-### Processing Pipeline Overview
+The component processes raw HTML content through a simple pipeline:
+1. **Content Sanitization** - Cleans HTML entities and malformed links
+2. **Code Block Extraction** - Finds and processes `<pre><code>` blocks for syntax highlighting
+3. **Style Enhancement** - Adds responsive Tailwind classes to all elements
+4. **Theme-Aware Rendering** - Applies light/dark mode syntax highlighting
 
-```
-Raw HTML Content (from MarbleCMS)
-        ↓
-┌─────────────────────────────────────┐
-│     1. Content Sanitization        │
-│   • Decode HTML entities            │
-│   • Fix malformed links             │
-│   • Clean escaped characters        │
-└─────────────────────────────────────┘
-        ↓
-┌─────────────────────────────────────┐
-│     2. Code Block Extraction        │
-│   • Find <pre><code> blocks         │
-│   • Extract programming language    │
-│   • Store code separately           │
-│   • Replace with placeholders       │
-└─────────────────────────────────────┘
-        ↓
-┌─────────────────────────────────────┐
-│     3. Style Enhancement            │
-│   • Add Tailwind classes to:       │
-│     - Headings (h1-h4)              │
-│     - Paragraphs & links            │
-│     - Lists & blockquotes           │
-│     - Tables & images               │
-│     - Inline code elements          │
-└─────────────────────────────────────┘
-        ↓
-┌─────────────────────────────────────┐
-│     4. Theme-Aware Rendering        │
-│   • Detect light/dark mode          │
-│   • Apply appropriate syntax theme  │
-│   • Render code with highlighting   │
-│   • Assemble final content          │
-└─────────────────────────────────────┘
-        ↓
-    Formatted Blog Content
-```
-
-### Key Processing Logic
-
-**Content Sanitization Engine:**
-- Converts HTML entities (like `&lt;` → `<`) back to readable format
-- Fixes broken link formatting from CMS export
-- Removes unwanted escape characters and backslashes
-- Ensures clean, parseable HTML structure
-
-**Smart Code Block Handler:**
-- Identifies code blocks by scanning for `<pre><code>` patterns
-- Extracts language information from CSS classes (e.g., `language-javascript`)
-- Stores code content separately to prevent HTML interference
-- Creates unique placeholder divs for later replacement
-- Maintains code integrity through multiple processing steps
-
-**Responsive Style Injector:**
-- Systematically processes each HTML element type
-- Applies mobile-first responsive classes (sm:, lg: breakpoints)
-- Maintains consistent amber color scheme across all elements
-- Ensures proper spacing and typography hierarchy
-- Handles both light and dark theme variations
-
-**Intelligent Rendering System:**
-- Splits processed content at code block placeholder locations
-- Matches placeholders with stored code blocks using unique IDs
-- Renders code using react-syntax-highlighter with language detection
-- Applies theme-appropriate syntax highlighting (oneDark/oneLight)
-- Reassembles content maintaining original structure and flow
-
-### Performance Optimizations
-
-**Processing Efficiency:**
-- Single-pass HTML parsing and transformation
-- Code blocks processed once and cached
-- Minimal re-renders through React useEffect dependency management
-- Lazy loading of syntax highlighter themes
-
-**Memory Management:**
-- Extracted code blocks stored in lightweight array structure
-- Processed content cached until source content changes
-- Efficient string replacement using regex patterns
-- Minimal DOM manipulation during rendering
-
-### Theme Integration Logic
-
-**Dynamic Theme Detection:**
-- Integrates with next-themes for system preference detection
-- Automatically switches syntax highlighting themes
-- Maintains consistent styling across light/dark modes
-- Preserves user theme preferences across page navigation
-
-**Styling Architecture:**
-- Uses Tailwind CSS utility classes for consistent design
-- Implements responsive breakpoints for mobile optimization
-- Applies semantic color schemes (amber for accents, gray for text)
-- Ensures accessibility compliance with proper contrast ratios
+**Key Features:**
+- Integrates with `next-themes` for automatic theme switching
+- Uses `react-syntax-highlighter` for code blocks
+- Mobile-first responsive design with Tailwind CSS
+- Performance optimized with caching and lazy loading
 
 ## Why this improves developer experience
 
@@ -209,30 +123,19 @@ Raw HTML Content (from MarbleCMS)
 - Reduced support tickets
 - Competitive advantage over other headless CMS
 
-## Implementation Strategy for MarbleCMS
+## Implementation Strategy
 
-### Leveraging Existing Infrastructure
-The `FormattedContent` component can be seamlessly integrated into MarbleCMS's current architecture:
-- **No Breaking Changes**: Works with existing `getPosts` and `getSinglePost` functions
-- **Minimal Dependencies**: Only adds `react-syntax-highlighter` and `next-themes`
-- **Drop-in Replacement**: Can enhance existing content rendering without code changes
+**Easy Integration**: Works with existing `getPosts` and `getSinglePost` functions - no breaking changes needed.
 
-### Key Implementation Considerations
-
-#### 1. Easy Integration with Current Workflow
 ```typescript
-// Current MarbleCMS usage (no changes needed)
-const { posts } = await getPosts();
+// Current usage (unchanged)
 const { post } = await getSinglePost(slug);
 
 // Enhanced with FormattedContent (simple addition)
 <FormattedContent content={post.content} />
 ```
 
-#### 2. Bundle Size Optimization
-- Tree-shakeable imports for syntax highlighter languages
-- Lazy loading of heavy components
-- Optional features as separate imports
+**Minimal Dependencies**: Only adds `react-syntax-highlighter` and `next-themes` with tree-shakeable imports for optimal bundle size.
 
 ## Technical Specs
 
