@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Container } from "./container";
 import { Github, Twitter } from "lucide-react";
 import { TextHoverEffectDemo } from "../textHoverEffect";
+import { StatusButton } from "./status-button";
 
 const Footer = () => {
   return (
@@ -60,13 +61,22 @@ const Footer = () => {
                   Product
                 </h3>
                 <nav className="space-y-3">
-                  <a href="/blog" className="block text-muted-foreground hover:text-amber-500 transition-colors text-sm">
-                    Blog
-                  </a>
-                  <a href="mailto:contact@mantlz.com" className="block text-muted-foreground hover:text-amber-500 transition-colors text-sm">
-                    Contact
-                  </a>
-                </nav>
+                   <a href="/pricing" className="block text-muted-foreground hover:text-amber-500 transition-colors text-sm">
+                     Pricing
+                   </a>
+                   <a href="/docs" className="block text-muted-foreground hover:text-amber-500 transition-colors text-sm">
+                     Documentation
+                   </a>
+                   <a href="https://mantlz.featurebase.app/changelog" className="block text-muted-foreground hover:text-amber-500 transition-colors text-sm">
+                     Changelog
+                   </a>
+                   <a href="/blog" className="block text-muted-foreground hover:text-amber-500 transition-colors text-sm">
+                     Blog
+                   </a>
+                   <a href="mailto:contact@mantlz.com" className="block text-muted-foreground hover:text-amber-500 transition-colors text-sm">
+                     Contact
+                   </a>
+                 </nav>
               </div>
               
               <div>
@@ -80,7 +90,19 @@ const Footer = () => {
                   <a href="/terms-of-service" className="block text-muted-foreground hover:text-amber-500 transition-colors text-sm">
                     Terms of Service
                   </a>
+                  <a href="/gdpr" className="block text-muted-foreground hover:text-amber-500 transition-colors text-sm">
+                    GDPR
+                  </a>
                 </nav>
+              </div>
+              
+              <div>
+                <h3 className="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">
+                  Status
+                </h3>
+                <div className="space-y-3">
+                  <StatusButton />
+                </div>
               </div>
             </div>
           </div>
