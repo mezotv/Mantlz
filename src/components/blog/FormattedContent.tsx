@@ -22,7 +22,12 @@ export function FormattedContent({ content }: FormattedContentProps) {
         .replace(/&amp;/g, '&')
         .replace(/&quot;/g, '"')
         .replace(/&#39;/g, "'")
-        .replace(/&nbsp;/g, ' ');
+        .replace(/&nbsp;/g, ' ')
+        .replace(/\\&quot;/g, '"')
+        .replace(/\\&lt;/g, '<')
+        .replace(/\\&gt;/g, '>')
+        .replace(/\\\\/g, '/')
+        .replace(/\\"/g, '"');
       
       // Fix malformed links and clean up escaped characters
       processed = processed.replace(/href="\s*`\s*([^`]+)\s*`\s*"/g, 'href="$1"');
@@ -38,9 +43,18 @@ export function FormattedContent({ content }: FormattedContentProps) {
           
           // Clean up the code content further
           const cleanCode = codeContent
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&quot;/g, '"')
+            .replace(/&#39;/g, "'")
+            .replace(/&amp;/g, '&')
+            .replace(/\\&quot;/g, '"')
+            .replace(/\\&lt;/g, '<')
+            .replace(/\\&gt;/g, '>')
+            .replace(/\\\\/g, '/')
+            .replace(/\\"/g, '"')
             .replace(/\\n/g, '\n')
             .replace(/\\t/g, '\t')
-            .replace(/\\\\/g, '/')
             .trim();
           
           return `

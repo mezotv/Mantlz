@@ -2,7 +2,6 @@
 
 import { BrowserRouter, Route, Routes } from "react-router";
 import { lazy } from "react";
-// Lazy load components
 const LandingPage = lazy(() => import("../app/(landing)/page"));
 const Dashboard = lazy(() => import("../app/(dashboard)/dashboard/page"));
 const Pricing = lazy(() => import("../app/(public)/pricing/page"));
