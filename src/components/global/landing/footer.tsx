@@ -23,7 +23,7 @@ const Footer = () => {
                   className="rounded-lg"
                 />
               </div>
-              <h2 className="text-2xl font-bold bg-gradient-to-r from-amber-600 via-amber-500 to-amber-400 bg-clip-text text-transparent">
+              <h2 className="text-2xl font-bold ">
                 Mantlz
               </h2>
             </div>

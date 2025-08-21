@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { oneDark, oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { useTheme } from 'next-themes';
 
 interface FormattedContentProps {
   content: string;
@@ -9,6 +12,8 @@ interface FormattedContentProps {
 // Component to format blog content with enhanced styling
 export function FormattedContent({ content }: FormattedContentProps) {
   const [processedContent, setProcessedContent] = useState<string>('');
+  const [codeBlocks, setCodeBlocks] = useState<Array<{ id: string; language: string; code: string }>>([]);
+  const { theme } = useTheme();
 
   useEffect(() => {
     // Enhanced content processing with better code block handling
@@ -33,7 +38,8 @@ export function FormattedContent({ content }: FormattedContentProps) {
       processed = processed.replace(/href="\s*`\s*([^`]+)\s*`\s*"/g, 'href="$1"');
       processed = processed.replace(/href="\s*([^"\s]+)\\\s*"/g, 'href="$1"');
       
-      // Enhance code blocks with better styling
+      // Extract and replace code blocks with placeholders for syntax highlighting
+      const extractedCodeBlocks: Array<{ id: string; language: string; code: string }> = [];
       processed = processed.replace(
         /<pre><code([^>]*)>([\s\S]*?)<\/code><\/pre>/g,
         (match, attributes, codeContent) => {
@@ -57,13 +63,14 @@ export function FormattedContent({ content }: FormattedContentProps) {
             .replace(/\\t/g, '\t')
             .trim();
           
-          return `
-            <div class="my-6 sm:my-8 lg:my-12 mx-auto max-w-4xl rounded-lg sm:rounded-2xl overflow-hidden dark:bg-stone-950/50 bg-gray-100 p-2 sm:p-2 lg:p-4 m-2 sm:m-4 lg:m-6">
-              <pre class="bg-amber-900 text-white p-3 sm:p-4 lg:p-8 overflow-x-auto text-sm sm:text-base leading-relaxed font-mono"><code class="language-${language} whitespace-pre-wrap">${cleanCode}</code></pre>
-            </div>
-          `;
+          const id = `code-block-${extractedCodeBlocks.length}`;
+          extractedCodeBlocks.push({ id, language, code: cleanCode });
+          
+          return `<div data-code-block="${id}"></div>`;
         }
       );
+      
+      setCodeBlocks(extractedCodeBlocks);
       
       // Enhance inline code
       processed = processed.replace(
@@ -178,10 +185,59 @@ export function FormattedContent({ content }: FormattedContentProps) {
     setProcessedContent(processContent(content));
   }, [content]);
 
+  // Function to render content with syntax-highlighted code blocks
+  const renderContentWithCodeBlocks = () => {
+    if (!processedContent) return null;
+    
+    const parts = processedContent.split(/(<div data-code-block="[^"]+"><\/div>)/);
+    
+    return parts.map((part, index) => {
+      const codeBlockMatch = part.match(/<div data-code-block="([^"]+)"><\/div>/);
+      
+      if (codeBlockMatch) {
+        const blockId = codeBlockMatch[1];
+        const codeBlock = codeBlocks.find(block => block.id === blockId);
+        
+        if (codeBlock) {
+          return (
+            <div key={index} className="my-6 sm:my-8 lg:my-12 mx-auto max-w-4xl rounded-lg sm:rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700">
+              <div className="bg-gray-100 dark:bg-gray-800 px-4 py-2 text-xs text-gray-600 dark:text-gray-400 font-mono border-b border-gray-200 dark:border-gray-700">
+                {codeBlock.language}
+              </div>
+              <SyntaxHighlighter
+                language={codeBlock.language}
+                style={theme === 'dark' ? oneDark : oneLight}
+                customStyle={{
+                  margin: 0,
+                  borderRadius: 0,
+                  fontSize: '14px',
+                  lineHeight: '1.5',
+                }}
+                codeTagProps={{
+                  style: {
+                    fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace',
+                  }
+                }}
+              >
+                {codeBlock.code}
+              </SyntaxHighlighter>
+            </div>
+          );
+        }
+      }
+      
+      return (
+        <div 
+          key={index}
+          dangerouslySetInnerHTML={{ __html: part }}
+        />
+      );
+    });
+  };
+
   return (
-    <div 
-      className="formatted-content max-w-none leading-relaxed text-sm sm:text-base space-y-3 sm:space-y-4 lg:space-y-6 px-2 sm:px-0"
-      dangerouslySetInnerHTML={{ __html: processedContent }}
-    />
+    <div className="formatted-content max-w-none leading-relaxed text-sm sm:text-base space-y-3 sm:space-y-4 lg:space-y-6 px-2 sm:px-0">
+      {renderContentWithCodeBlocks()}
+    </div>
   );
 }
