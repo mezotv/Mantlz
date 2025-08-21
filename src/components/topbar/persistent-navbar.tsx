@@ -378,7 +378,7 @@ export const PersistentNavbar = memo(function PersistentNavbar() {
 
           <Separator
             orientation="vertical"
-            className={cn("mx-2 lg:mx-3", "bg-border/60 data-[orientation=vertical]:h-4 opacity-50")}
+            className={cn("mx-2 lg:mx-3", " data-[orientation=vertical]:h-4 opacity-80")}
           />
 
           <div className="ml-0 lg:ml-1">

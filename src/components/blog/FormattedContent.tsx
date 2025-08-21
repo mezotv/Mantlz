@@ -58,7 +58,7 @@ export function FormattedContent({ content }: FormattedContentProps) {
             .trim();
           
           return `
-            <div class="my-6 sm:my-8 lg:my-12 mx-auto max-w-4xl rounded-lg sm:rounded-2xl overflow-hidden bg-stone-950/50 p-3 sm:p-4 lg:p-6 m-2 sm:m-4 lg:m-6">
+            <div class="my-6 sm:my-8 lg:my-12 mx-auto max-w-4xl rounded-lg sm:rounded-2xl overflow-hidden dark:bg-stone-950/50 bg-gray-100 p-2 sm:p-2 lg:p-4 m-2 sm:m-4 lg:m-6">
               <pre class="bg-amber-900 text-white p-3 sm:p-4 lg:p-8 overflow-x-auto text-sm sm:text-base leading-relaxed font-mono"><code class="language-${language} whitespace-pre-wrap">${cleanCode}</code></pre>
             </div>
           `;
@@ -80,7 +80,7 @@ export function FormattedContent({ content }: FormattedContentProps) {
       // Enhance blockquotes
       processed = processed.replace(
         /<blockquote([^>]*)>([\s\S]*?)<\/blockquote>/g,
-        '<blockquote class="border-l-2 sm:border-l-4 border-amber-500 dark:border-amber-400 pl-3 sm:pl-6 italic text-gray-700 dark:text-gray-300 bg-amber-50 dark:bg-amber-950/20 py-3 sm:py-4 my-4 sm:my-6 lg:my-8 rounded-r-lg sm:rounded-r-xl shadow-sm text-sm sm:text-base">$2</blockquote>'
+        '<blockquote class="border-l-2 sm:border-l-4 border-amber-500 dark:border-amber-400 pl-3 sm:pl-6 italic text-gray-700 dark:text-gray-300 bg-amber-50 dark:bg-amber-950/20 py-3 sm:py-4 my-4 sm:my-6 lg:my-8 rounded-r-lg sm:rounded-r-xl  text-sm sm:text-base">$2</blockquote>'
       );
       
       // Enhance lists
@@ -147,13 +147,13 @@ export function FormattedContent({ content }: FormattedContentProps) {
       // Enhance images
       processed = processed.replace(
         /<img([^>]*)>/g,
-        '<img class="rounded-lg sm:rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg my-4 sm:my-6 lg:my-10 max-w-full h-auto mx-auto" $1>'
+        '<img class="rounded-lg sm:rounded-2xl border border-gray-200 dark:border-gray-700  my-4 sm:my-6 lg:my-10 max-w-full h-auto mx-auto" $1>'
       );
       
       // Enhance tables
       processed = processed.replace(
         /<table([^>]*)>/g,
-        '<div class="overflow-x-auto my-4 sm:my-6 lg:my-8"><table class="border-collapse border border-gray-200 dark:border-gray-700 w-full min-w-full rounded-lg overflow-hidden shadow-sm text-sm sm:text-base">'
+        '<div class="overflow-x-auto my-4 sm:my-6 lg:my-8"><table class="border-collapse border border-gray-200 dark:border-gray-700 w-full min-w-full rounded-lg overflow-hidden  text-sm sm:text-base">'
       );
       
       processed = processed.replace(
