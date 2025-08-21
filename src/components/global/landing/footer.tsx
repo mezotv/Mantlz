@@ -117,7 +117,7 @@ const Footer = () => {
         <div className="pt-8 border-t border-border">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-sm text-muted-foreground">
-              &copy; 2024 Mantlz. All rights reserved.
+              &copy; 2025 Mantlz. All rights reserved.
             </p>
             <div className="flex items-center space-x-6 text-xs text-muted-foreground/70">
               <span>Made with ❤️ for developers</span>
