@@ -14,7 +14,7 @@ const Footer = () => {
           <div className="flex flex-col items-center md:items-start">
             <div className="flex items-center space-x-2 mb-2 p-2 rounded-xl bg-gradient-to-r from-white/80 to-gray-50/80 dark:from-zinc-800/80 dark:to-zinc-900/80 border border-gray-200/30 dark:border-zinc-700/30">
               <Image 
-                src="/logo.png" 
+                src="/logo.svg" 
                 alt="Mantlz Logo" 
                 width={24} 
                 height={24} 
